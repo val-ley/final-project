@@ -27,7 +27,43 @@ book_btn_png = pygame.transform.smoothscale(book_btn_png_raw, (80,80))
 upgrade_btn_png_raw = pygame.image.load("images/upgrade.PNG").convert_alpha()
 upgrade_btn_png = pygame.transform.smoothscale(upgrade_btn_png_raw, (80,80))
 
-# Button rectangles
+#Old book
+book_ui_png_raw = pygame.image.load("images/book-ui.PNG").convert_alpha()
+book_ui_png = pygame.transform.smoothscale(book_ui_png_raw, (960, 611))
+book_rect = book_ui_png.get_rect(center=(WIDTH // 2, HEIGHT // 2))
+
+#Upgrades + Buy sharks
+shipping_upgrade_png_raw = pygame.image.load("images/shipping_upgrade.PNG").convert_alpha()
+shipping_upgrade_png = pygame.transform.smoothscale(shipping_upgrade_png_raw, (960, 611))
+shipping_upgrade = shipping_upgrade_png.get_rect(center=(WIDTH // 2, HEIGHT // 2))
+
+normal_shark_buy_png_raw = pygame.image.load("images/normal_shark_buy.PNG").convert_alpha()
+normal_shark_buy_png = pygame.transform.smoothscale(normal_shark_buy_png_raw, (960, 611))
+normal_shark_buy = normal_shark_buy_png.get_rect(center=(WIDTH // 2, HEIGHT // 2))
+
+#fin_shark_buy_png_raw = pygame.image.load("images/fin_shark_buy.PNG").convert_alpha()
+#fin_shark_buy_png = pygame.transform.smoothscale(fin_shark_buy_png_raw, (960, 611))
+#fin_shark_buy = fin_shark_buy_png.get_rect(center=(WIDTH // 2, HEIGHT // 2))
+
+#eye_shark_buy_png_raw = pygame.image.load("images/eye_shark_buy.PNG").convert_alpha()
+#eye_shark_buy_png = pygame.transform.smoothscale(eye_shark_buy_png_raw, (960, 611))
+#eye_shark_buy = eye_shark_buy_png.get_rect(center=(WIDTH // 2, HEIGHT // 2))
+
+#leg_shark_buy_png_raw = pygame.image.load("images/leg_shark_buy.PNG").convert_alpha()
+#leg_shark_buy_png = pygame.transform.smoothscale(leg_shark_buy_png_raw, (960, 611))
+#leg_shark_buy = leg_shark_buy_png.get_rect(center=(WIDTH // 2, HEIGHT // 2))
+
+#imp_shark_buy_png_raw = pygame.image.load("images/imp_shark_buy.PNG").convert_alpha()
+#imp_shark_buy_png = pygame.transform.smoothscale(imp_shark_buy_png_raw, (960, 611))
+#imp_shark_buy = imp_shark_buy_png.get_rect(center=(WIDTH // 2, HEIGHT // 2))
+
+# exit button
+exit_btn_png_raw = pygame.image.load("images/exit.PNG").convert_alpha()
+exit_btn_png = pygame.transform.smoothscale(exit_btn_png_raw, (50, 50))
+exit_btn_rect = exit_btn_png.get_rect(topleft=(930, 160))
+exit_clicked = False
+
+#button rectangles
 crate_btn = pygame.Rect(24, 24, 72, 72)
 pill_rect = pygame.Rect(112, 28, 190, 64)
 
@@ -49,27 +85,21 @@ upgrade_screen = False
 book_screen = False
 window_on_screen = False
 
-# Draw a standard button
+# top buttons
 def draw_button(rect, radius=12):
     pygame.draw.rect(screen, (255, 255, 255), rect, border_radius=radius)
     pygame.draw.rect(screen, (24, 96, 176), rect, width=4, border_radius=radius)
 
-
-# Draw the entire UI
-def draw_ui(coins, coins_per_sec, gems, shark_clicked=False, book_clicked=False, upgrade_clicked=False, customize_clicked=False):
+#draws the ui and all the upgrades/buy items
+def draw_ui(coins, coins_per_sec, gems, shark_clicked=False, book_clicked=False, upgrade_clicked=False, customize_clicked=False, exit_clicked=False):
 
     global shark_screen
     global customize_screen
     global upgrade_screen
     global book_screen
     global window_on_screen
-     
-    if shark_screen or customize_screen or upgrade_screen or book_screen:
-        window_on_screen = True
-    else:
-        window_on_screen = False
-
-    # Background
+    
+    #Background
     screen.blit(bg, (0, 0))
     screen.blit(shark_btn_png,(0, HEIGHT - 100))
     screen.blit(upgrade_btn_png,(108, HEIGHT - 96))
@@ -108,37 +138,35 @@ def draw_ui(coins, coins_per_sec, gems, shark_clicked=False, book_clicked=False,
     else:
         screen.blit(customize_btn_png, (WIDTH - 178, HEIGHT - 96))
 
-    # Top-left info
-    draw_button(crate_btn)
+    #top left info
+    draw_button(crate_btn) #shipping box
+    pygame.draw.rect(screen, (255, 255, 255), pill_rect, border_radius=32)        #
+    pygame.draw.rect(screen, (24, 96, 176), pill_rect, width=4, border_radius=32) # coins/sec
+    label = font.render(f"{int(coins_per_sec)} coins/sec", True, (20, 20, 20))    # monitor
+    screen.blit(label, label.get_rect(center=pill_rect.center))                   #
 
-    pygame.draw.rect(screen, (255, 255, 255), pill_rect, border_radius=32)
-    pygame.draw.rect(screen, (24, 96, 176), pill_rect, width=4, border_radius=32)
-
-    label = font.render(f"{int(coins_per_sec)} coins/sec", True, (20, 20, 20))
-    screen.blit(label, label.get_rect(center=pill_rect.center))
-
-    # Bottom-left buttons
-
-    # Top-right info
+    #top right info
     draw_button(diamond_btn)
-
-    label1 = font.render(str(int(gems)), True, (20, 20, 20))
+    label1 = font.render(str(int(gems)), True, (20, 20, 20)) #number of gems
     screen.blit(label1, label1.get_rect(center=diamond_btn.center))
-
     draw_button(fish_btn)
-
-    label2 = font.render(str(int(coins)), True, (20, 20, 20))
+    label2 = font.render(str(int(coins)), True, (20, 20, 20)) #number of coins
     screen.blit(label2, label2.get_rect(center=fish_btn.center))
 
-    # Shark Screen
-    if shark_screen:
-        pygame.draw.rect(screen, (255, 255, 255), rectangle, border_radius=10)
-    if customize_screen:
-        pygame.draw.rect(screen, (255, 255, 255), rectangle, border_radius=10)
-    if upgrade_screen:
-        pygame.draw.rect(screen, (255, 255, 255), rectangle, border_radius=10)
-    if book_screen:
-        pygame.draw.rect(screen, (255, 255, 255), rectangle, border_radius=10)
-
+    #all book screen
+    if shark_screen or customize_screen or upgrade_screen or book_screen:
+        screen.blit(book_ui_png, book_rect)
+        window_on_screen = True
+        if window_on_screen:
+            screen.blit(exit_btn_png, exit_btn_rect)
+            if exit_clicked:
+                    darkened = exit_btn_png.copy()
+                    darkened.fill((100, 100, 100, 255), special_flags=pygame.BLEND_RGBA_MULT)
+                    screen.blit(darkened, (930, 160))
+                    shark_screen = False 
+                    customize_screen = False 
+                    upgrade_screen = False
+                    book_screen = False
+                    window_on_screen = False
 
     pygame.display.flip()

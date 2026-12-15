@@ -1,7 +1,6 @@
 
 import pygame
 import ui
-import buyMenu
 import sharks
 
 #UI elements
@@ -9,6 +8,7 @@ shark_clicked = False
 book_clicked = False
 upgrade_clicked = False
 customize_clicked = False
+exit_clicked = False
 
 coins = 0.0
 coins_per_sec = 0.0
@@ -29,7 +29,9 @@ while running:
         if event.type == pygame.MOUSEBUTTONDOWN:
             #Dragging the sharks
             if event.button == 1:
+                sharks.click_shipping(event.pos)
                 sharks.start_drag(event.pos)
+                
 
             #ui elements
             if ui.shark_btn.collidepoint(mouse_pos):
@@ -52,6 +54,9 @@ while running:
                 global customize_screen
                 customize_screen = True
 
+            elif ui.exit_btn_rect.collidepoint(mouse_pos):
+                exit_clicked = True
+
         if event.type == pygame.MOUSEBUTTONUP:
             #Dragging the sharks
             if event.button == 1:
@@ -62,14 +67,19 @@ while running:
             book_clicked = False
             upgrade_clicked = False
             customize_clicked = False
+            exit_clicked = False
 
-    # Draw everything
-    ui.draw_ui(coins, coins_per_sec, gems, shark_clicked, book_clicked, upgrade_clicked, customize_clicked)
+    #draw everything
+
+    ui.draw_ui(coins, coins_per_sec, gems, shark_clicked, book_clicked, upgrade_clicked, customize_clicked, exit_clicked)
     sharks.drag_shark(pygame.mouse.get_pos())
     sharks.move_shark()
 
     if not ui.window_on_screen:
         sharks.draw_shark()
+        sharks.check_collisions()
+        sharks.draw_shipping()
+
 
     pygame.display.flip()
 
