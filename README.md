@@ -16,20 +16,17 @@ You as a player start with a single shipping box that when opened you obtain the
 
 ## Screenshots (Recommended)
 
-
-
 *Figure 1: Main application interface.*
 
-<img width="1000" height="600" alt="interface" src="https://github.com/val-ley/final-project/github-images/screenshot.png" />
-
+<img width="1000" height="600" alt="Main application interface" src="github-images/screenshot.png" />
 
 *Figure 2: Shark Upgrades menu.*
-<img width="1000" height="600" alt="result" src="https://github.com/val-ley/final-project/github-images/screenshot-upgrade.png" />
+
+<img width="1000" height="600" alt="Shark Upgrades menu" src="github-images/screenshot-upgrade.png" />
 
 *Figure 3: Shark Store menu.*
-<img width="1000" height="600" alt="result" src="https://github.com/final-project/github-images/screenshot-buy.png" />
 
-*Instructions: Capture screenshots of your working application, drag and drop the images and the link will be generated automatically.*
+<img width="1000" height="600" alt="Shark Store menu" src="github-images/screenshot-buy.png" />
 
 ## Features
 
