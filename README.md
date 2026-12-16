@@ -19,7 +19,7 @@ You as a player start with a single shipping box that when opened you obtain the
 
 *Figure 2: Shark Upgrades menu.*
 
-<img width="1000" height="600" alt="Shark Upgrades menu" src="github-images/screenshot-upgrade.png" />
+<img width="1000" height="600" alt="Shark Upgrades menu" src="github-images/screenshot-upgrade.png"/>
 
 *Figure 3: Shark Store menu.*
 
