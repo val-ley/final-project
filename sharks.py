@@ -14,9 +14,11 @@ shark_images = {
 }
 
 unlocked = {
-    "fin": True,
-    "eye": True,
-    "imp": True,
+    "fin": False,
+    "eye": False,
+    "imp": False,
+    "leg": False,
+    "blahaj": False,
 }
 
 #Dragging the shark
@@ -63,9 +65,8 @@ def create_shark(shark_type, x, y):
     })
 
 
-# Spawn initial shipping boxes
+#Spawn initial shipping box
 create_shipping_box(300, 250)
-create_shipping_box(500, 250)
 
 
 def click_shipping(mouse_pos):
@@ -205,3 +206,28 @@ def update_coins_per_sec():
     for shark in sharks:
         coins_per_sec += shark_values[shark["type"]]
     return coins_per_sec
+def purchase_shark(shark_type, coins):
+    prices = {
+        "normal": ui.average_shark_price,
+        "fin": ui.fin_price,
+        "eye": ui.eye_price,
+        "imp": ui.imp_price
+    }
+
+    if shark_type not in prices:
+        return coins, False
+
+    if shark_type != "normal" and not unlocked.get(shark_type, False):
+        return coins, False
+
+    if coins < prices[shark_type]:
+        return coins, False
+
+    coins -= prices[shark_type]
+
+    x = (ui.WIDTH - shark_images[shark_type].get_width()) // 2
+    y = (ui.HEIGHT - shark_images[shark_type].get_height()) // 2
+
+    create_shark(shark_type, x, y)
+
+    return coins, True
