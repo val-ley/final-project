@@ -13,17 +13,18 @@ tutorial = False
 buy_btn_clicked = False
 prev_clicked = False
 next_clicked = False
+hat_clicked = False
 
 coins_per_sec = 0
-coins = 50
-gems = 0
-
+coins = 100
+gems = sharks.gems
 running = True
 
 while running:
     coins_per_sec = sharks.update_coins_per_sec()
     dt = ui.clock.tick(60) / 1000.0
     coins += coins_per_sec * dt
+    gems = sharks.gems
     if not tutorial:
         sharks.update_shipping_boxes(dt)
     mouse_pos = pygame.mouse.get_pos()
@@ -70,7 +71,12 @@ while running:
             if ui.buy_btn_rect.collidepoint(mouse_pos):
                 coins = ui.buy_shipping_upgrade(coins)
                 buy_btn_clicked = True
-
+            #Silly Hats
+            if ui.customize_screen:
+                if ui.average_buy_rect.collidepoint(event.pos):
+                    gems = ui.buy_hat(gems)
+                    sharks.gems = gems
+                    hat_clicked = True
             #ui elements
             if ui.shark_btn.collidepoint(mouse_pos):
                 shark_clicked = True
@@ -101,10 +107,9 @@ while running:
             buy_btn_clicked = False
             prev_clicked = False
             next_clicked = False
+            hat_clicked = False
 
-    #draw everything
-
-    ui.draw_ui(coins, coins_per_sec, gems, sharks.unlocked, shark_clicked, book_clicked, upgrade_clicked, customize_clicked, exit_clicked, buy_btn_clicked, prev_clicked, next_clicked, dt)
+    ui.draw_ui(coins, coins_per_sec, gems, sharks.unlocked, shark_clicked, book_clicked, upgrade_clicked, customize_clicked, exit_clicked, buy_btn_clicked, prev_clicked, next_clicked, hat_clicked, dt)
     sharks.drag_shark(pygame.mouse.get_pos())
     sharks.move_shark()
 
