@@ -27,6 +27,10 @@ shark_btn_png = pygame.transform.smoothscale(shark_btn_png_raw, (100,100))
 
 customize_btn_png_raw = pygame.image.load("images/customize.PNG").convert_alpha()
 customize_btn_png = pygame.transform.smoothscale(customize_btn_png_raw, (80,80))
+hat_buy_rect = pygame.Rect(460, 280, 99, 54)
+
+hat_price = 5
+hat_on = False
 
 book_btn_png_raw = pygame.image.load("images/notebook.PNG").convert_alpha()
 book_btn_png = pygame.transform.smoothscale(book_btn_png_raw, (80,80))
@@ -78,31 +82,37 @@ prev_png = pygame.transform.flip(next_png, True, False)
 
 shark_information = [
     {
+        "type": "normal",
         "name": "Average Shark",
         "image": normal_shark_png,
         "description": "Your average Joe of sharks. Can't go wrong with this adorable average boring shark."
     },
     {
+        "type": "fin",
         "name": "Four Fins",
         "image": fin_shark_png,
         "description": "Four is better than 2 Fins, am I right?"
     },
     {
+        "type": "eye",
         "name": "Four Eyes",
         "image": eye_shark_png,
         "description": "Is four your favourite number or something?... It's starting to get old."
     },
     {
+        "type": "imp",
         "name": "Camouflaged Shark",
         "image": imp_shark_png,
         "description": "Can you even spot the guy amongst your collection?"
     },
     {
+        "type": "leg",
         "name": "Leg Shark",
         "image": leg_shark_png,
         "description": "They're evolving!"
     },
     {
+        "type": "blahaj",
         "name": "Blahaj",
         "image": blahaj_shark_png,
         "description": "A legendary shark. That's all I can say."
@@ -173,6 +183,12 @@ def buy_shipping_upgrade(coins):
         shipping_price = int(shipping_price * 5)
     return coins
 
+def buy_hat(gems):
+    global hat_price, hat_on
+    if gems >= hat_price:
+        hat_on = True
+        gems -= hat_price
+    return gems
 # top buttons
 def draw_button(rect, radius=12):
     pygame.draw.rect(screen, (255, 255, 255), rect, border_radius=radius)
@@ -180,8 +196,7 @@ def draw_button(rect, radius=12):
 
 
 #draws the ui and all the upgrades/buy items
-def draw_ui(coins, coins_per_sec, gems, unlocked, shark_clicked=False, book_clicked=False, upgrade_clicked=False, customize_clicked=False, exit_clicked=False, buy_btn_clicked=False, prev_clicked=False, next_clicked=False, dt=0):
-
+def draw_ui(coins, coins_per_sec, gems, unlocked, shark_clicked=False, book_clicked=False, upgrade_clicked=False, customize_clicked=False, exit_clicked=False, buy_btn_clicked=False, prev_clicked=False, next_clicked=False,hat_clicked=False, dt=0):
     global shark_screen
     global customize_screen
     global upgrade_screen
@@ -238,6 +253,7 @@ def draw_ui(coins, coins_per_sec, gems, unlocked, shark_clicked=False, book_clic
         book_screen = False
     else:
         screen.blit(customize_btn_png, (WIDTH - 178, HEIGHT - 96))
+
     if buy_btn_clicked:
             darkened = buy_btn_png.copy()
             darkened.fill((100, 100, 100, 255), special_flags=pygame.BLEND_RGBA_MULT)
@@ -275,6 +291,25 @@ def draw_ui(coins, coins_per_sec, gems, unlocked, shark_clicked=False, book_clic
                     upgrade_screen = False
                     book_screen = False
                     window_on_screen = False
+    if customize_screen:
+        screen.blit(note_png, note)
+        screen.blit(pygame.transform.smoothscale(customize_btn_png_raw, (80, 80)), (340, 255))
+        label = small_font.render("Silly Hats", True, (20, 20, 20))
+        screen.blit(label, (450, 240))
+        label = smaller_font.render(f"Silly hats ", True, (20, 20, 20)) 
+        screen.blit(label, (450, 260))
+        label = smaller_font.render(f"for all!", True, (20, 20, 20)) 
+        screen.blit(label, (450, 270))
+        gem_png = pygame.transform.smoothscale(diamond_png_raw, (40, 40))
+        screen.blit(gem_png, (550, 250))
+        if hat_clicked:
+                darkened = buy_btn_png.copy()
+                darkened.fill((100, 100, 100, 255), special_flags=pygame.BLEND_RGBA_MULT)
+                screen.blit(darkened, (460, 280))
+        else:
+            screen.blit(buy_btn_png, (460, 280))
+        label = small_font.render(str(int(hat_price)), True, (20, 20, 20))
+        screen.blit(label, (500, 300))
     if upgrade_screen:
         screen.blit(note_png, note)
         screen.blit(pygame.transform.smoothscale(shipping_raw, (80, 80)), (340, 255))
