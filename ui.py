@@ -61,10 +61,53 @@ shipping_img = pygame.transform.smoothscale(shipping_raw, (160, 160))
 
 spawn_interval = 9
 
+shipping_alpha = 0
+shipping_icon = pygame.transform.smoothscale(shipping_img, (72, 72))
+
 #Old book
 book_ui_png_raw = pygame.image.load("images/book-ui.PNG").convert_alpha()
 book_ui_png = pygame.transform.smoothscale(book_ui_png_raw, (960, 611))
 book_rect = book_ui_png.get_rect(center=(WIDTH // 2, HEIGHT // 2))
+
+#shark notebook
+notebook_page = 0
+
+next_png_raw = pygame.image.load("images/next.PNG").convert_alpha()
+next_png = pygame.transform.smoothscale(next_png_raw, (45, 45))
+prev_png = pygame.transform.flip(next_png, True, False)
+
+shark_information = [
+    {
+        "name": "Average Shark",
+        "image": normal_shark_png,
+        "description": "Your average Joe of sharks. Can't go wrong with this adorable average boring shark."
+    },
+    {
+        "name": "Four Fins",
+        "image": fin_shark_png,
+        "description": "Four is better than 2 Fins, am I right?"
+    },
+    {
+        "name": "Four Eyes",
+        "image": eye_shark_png,
+        "description": "Is four your favourite number or something?... It's starting to get old."
+    },
+    {
+        "name": "Camouflaged Shark",
+        "image": imp_shark_png,
+        "description": "Can you even spot the guy amongst your collection?"
+    },
+    {
+        "name": "Leg Shark",
+        "image": leg_shark_png,
+        "description": "They're evolving!"
+    },
+    {
+        "name": "Blahaj",
+        "image": blahaj_shark_png,
+        "description": "A legendary shark. That's all I can say."
+    }
+]
 
 #Upgrades + Buy sharks
 note_png_raw = pygame.image.load("images/note.PNG").convert_alpha()
@@ -77,15 +120,27 @@ exit_btn_png = pygame.transform.smoothscale(exit_btn_png_raw, (50, 50))
 exit_btn_rect = exit_btn_png.get_rect(topleft=(930, 160))
 exit_clicked = False
 
-#buy button
+#Currency images
+diamond_png_raw = pygame.image.load("images/diamond.PNG").convert_alpha()
+diamond_png = pygame.transform.smoothscale(diamond_png_raw, (50, 50))
+
+coin_png_raw = pygame.image.load("images/coin.PNG").convert_alpha()
+coin_png = pygame.transform.smoothscale(coin_png_raw, (50, 50))
+
+#buy menu
 buy_btn_png_raw = pygame.image.load("images/buy_btn.PNG").convert_alpha()
 buy_btn_png = pygame.transform.smoothscale(buy_btn_png_raw, (99, 54))
 buy_btn_rect = pygame.Rect(460, 280, 99, 54)
 
-average_shark = 50
+average_shark_price = 50
 fin_price = 100
 eye_price = 250
 imp_price = 500
+
+average_buy_rect = pygame.Rect(450, 280, 99, 54)
+fin_buy_rect = pygame.Rect(450, 480, 99, 54)
+eye_buy_rect = pygame.Rect(815, 280, 99, 54)
+imp_buy_rect = pygame.Rect(815, 485, 99, 54)
 
 #button rectangles
 crate_btn = pygame.Rect(24, 24, 72, 72)
@@ -125,7 +180,7 @@ def draw_button(rect, radius=12):
 
 
 #draws the ui and all the upgrades/buy items
-def draw_ui(coins, coins_per_sec, gems, unlocked, shark_clicked=False, book_clicked=False, upgrade_clicked=False, customize_clicked=False, exit_clicked=False, buy_btn_clicked=False):
+def draw_ui(coins, coins_per_sec, gems, unlocked, shark_clicked=False, book_clicked=False, upgrade_clicked=False, customize_clicked=False, exit_clicked=False, buy_btn_clicked=False, prev_clicked=False, next_clicked=False, dt=0):
 
     global shark_screen
     global customize_screen
@@ -139,7 +194,7 @@ def draw_ui(coins, coins_per_sec, gems, unlocked, shark_clicked=False, book_clic
     screen.blit(upgrade_btn_png,(108, HEIGHT - 96))
     screen.blit(book_btn_png, (WIDTH - 96, HEIGHT - 96))
     screen.blit(customize_btn_png, (WIDTH - 178, HEIGHT - 96))
-
+    
     if shark_clicked:
         darkened = shark_btn_png.copy()
         darkened.fill((100, 100, 100, 255), special_flags=pygame.BLEND_RGBA_MULT)
@@ -194,14 +249,16 @@ def draw_ui(coins, coins_per_sec, gems, unlocked, shark_clicked=False, book_clic
     pygame.draw.rect(screen, (24, 96, 176), pill_rect, width=4, border_radius=32) # coins/sec
     label = font.render(f"{int(coins_per_sec)} coins/sec", True, (20, 20, 20))    # monitor
     screen.blit(label, label.get_rect(center=pill_rect.center))                   #
-
+    draw_shipping_animation(dt)
     #top right info
     draw_button(diamond_btn)
     label1 = font.render(str(int(gems)), True, (20, 20, 20)) #number of gems
-    screen.blit(label1, label1.get_rect(center=diamond_btn.center))
+    screen.blit(label1, (WIDTH-90, 50))
+    screen.blit(diamond_png, (WIDTH-150, 35))
     draw_button(fish_btn)
     label2 = font.render(str(int(coins)), True, (20, 20, 20)) #number of coins
-    screen.blit(label2, label2.get_rect(center=fish_btn.center))
+    screen.blit(label2, (WIDTH-260, 50))
+    screen.blit(coin_png, (WIDTH-350, 35))
 
     #all book screen
     if shark_screen or customize_screen or upgrade_screen or book_screen:
@@ -242,7 +299,14 @@ def draw_ui(coins, coins_per_sec, gems, unlocked, shark_clicked=False, book_clic
 
         label = small_font.render("Average Shark", True, (20, 20, 20))
         screen.blit(label, (450, 240))
-
+        if coins < average_shark_price:
+            darkened = buy_btn_png.copy()
+            darkened.fill((100, 100, 100, 255), special_flags=pygame.BLEND_RGBA_MULT)
+            screen.blit(darkened, (450, 280))
+        else:
+            screen.blit(buy_btn_png, (450, 280))
+        label = small_font.render(str(average_shark_price), True, (20, 20, 20))
+        screen.blit(label, (490, 295))
         if unlocked["fin"]:
             screen.blit(note_png, note_png.get_rect(topleft=second_book_position))
             screen.blit(pygame.transform.smoothscale(fin_shark_png_raw, (80, 80)), (340, 445))
@@ -293,3 +357,61 @@ def draw_ui(coins, coins_per_sec, gems, unlocked, shark_clicked=False, book_clic
 
             label = small_font.render(str(imp_price), True, (20, 20, 20))
             screen.blit(label, (855, 500))
+    if book_screen:
+        global notebook_page
+        shark = shark_information[notebook_page]
+        image = pygame.transform.smoothscale(shark["image"], (220, 220))
+        image_rect = image.get_rect(center=(440, 390))
+        screen.blit(image, image_rect)
+        title = small_font.render(shark["name"], True, (30, 30, 30))
+        screen.blit(title, (660, 260))
+
+        words = shark["description"].split()
+        lines = []
+        current_line = ""
+
+        for word in words:
+            test_line = current_line + word + " "
+    
+            if small_font.size(test_line)[0] > 270:
+                lines.append(current_line)
+                current_line = word + " "
+            else:
+                current_line = test_line
+        lines.append(current_line)
+        for i, line in enumerate(lines):
+            text = smaller_font.render(
+                line, True, (40, 40, 40)
+            )
+            screen.blit(text, (660, 300 + i * 25))
+        screen.blit(text, (660, 300 + i * 25))
+    
+        #Next Page
+        screen.blit(prev_png, (550, 520))
+
+        #Previous Page
+        screen.blit(next_png, (680, 520))
+
+        if next_clicked:
+            darkened = next_png.copy()
+            darkened.fill((100, 100, 100, 255), special_flags=pygame.BLEND_RGBA_MULT)
+            screen.blit(darkened, (680, 520))
+        else:
+            screen.blit(next_png, (680, 520))
+
+        if prev_clicked:
+                    darkened = prev_png.copy()
+                    darkened.fill((100, 100, 100, 255), special_flags=pygame.BLEND_RGBA_MULT)
+                    screen.blit(darkened, (550, 520))   
+        else:
+            screen.blit(prev_png, (550, 520))
+
+def draw_shipping_animation(dt):
+    global shipping_alpha
+    if shipping_alpha >= 255:
+        shipping_alpha =0
+
+    shipping_alpha = min(255, shipping_alpha + (255 / spawn_interval) * dt)
+
+    shipping_icon.set_alpha(int(shipping_alpha))
+    screen.blit(shipping_icon, (24, 24))
