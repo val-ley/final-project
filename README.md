@@ -3,7 +3,7 @@
 **CISC-121 | Queen's University**
 
 ## Demo Video
-[![Watch the video](https://img.youtube.com/vi/[YOUTUBE_VIDEO_ID](https://youtu.be/ep5CCeOcFlE)/0.jpg)](https://www.youtube.com/watch?v=[YOUTUBE_VIDEO_ID](https://youtu.be/ep5CCeOcFlE))
+[Watch the video!](https://youtu.be/2jHLGyAvf00](https://youtu.be/2jHLGyAvf00))
 
 ## Project Description
 
@@ -24,6 +24,10 @@ You as a player start with a single shipping box that when opened you obtain the
 *Figure 3: Shark Store menu.*
 
 <img width="1000" height="600" alt="Shark Store menu" src="github-images/screenshot-buy.png" />
+
+*Figure 4: All Sharks with silly Hats.*
+
+<img width="1000" height="600" alt="Shark Store menu" src="github-images/screenshot-hat.png" />
 
 ## Features
 
