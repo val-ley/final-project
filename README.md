@@ -20,14 +20,14 @@ You as a player start with a single shipping box that when opened you obtain the
 
 *Figure 1: Main application interface.*
 
-<img width="1000" height="600" alt="interface" src="https://github.com/user-attachments/assets/a1dd0aa8-67dc-4fde-b674-d4d7362478f2" />
+<img width="1000" height="600" alt="interface" src="https://github.com/val-ley/final-project/github-images/screenshot.png" />
 
 
-*Figure 2: Shark collection and evolution menu.*
-<img width="1000" height="600" alt="result" src="https://github.com/user-attachments/assets/1f3646c8-dc1e-4622-98c0-efec659f8f9b" />
+*Figure 2: Shark Upgrades menu.*
+<img width="1000" height="600" alt="result" src="https://github.com/val-ley/final-project/github-images/screenshot-upgrade.png" />
 
-*Figure 3: Upgrade menu.*
-<img width="1000" height="600" alt="result" src="https://github.com/user-attachments/assets/1f3646c8-dc1e-4622-98c0-efec659f8f9b" />
+*Figure 3: Shark Store menu.*
+<img width="1000" height="600" alt="result" src="https://github.com/final-project/github-images/screenshot-buy.png" />
 
 *Instructions: Capture screenshots of your working application, drag and drop the images and the link will be generated automatically.*
 
@@ -61,11 +61,11 @@ You as a player start with a single shipping box that when opened you obtain the
 
 ### Step 1: Clone the repository
 
-`git clone YOUR_GITHUB_REPOSITORY_LINK`
+`git clone https://github.com/val-ley/final-project.git`
 
 ### Step 2: Open the project folder
 
-`pip install -r requirements.txt`
+`cd [project folder]`
 
 ### Step 3: Install dependencies
 
