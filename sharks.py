@@ -3,31 +3,20 @@ import pygame
 import ui
 import random
 
-shipping_raw = pygame.image.load("images/shipping_box.PNG").convert_alpha()
-shipping_img = pygame.transform.smoothscale(shipping_raw, (160, 160))
-
-normal_shark_png_raw = pygame.image.load("images/normal_shark.PNG").convert_alpha()
-normal_shark_png = pygame.transform.smoothscale(normal_shark_png_raw, (140, 140))
-
-fin_shark_png_raw = pygame.image.load("images/fin_shark.PNG").convert_alpha()
-fin_shark_png = pygame.transform.smoothscale(fin_shark_png_raw, (160, 160))
-
-eye_shark_png_raw = pygame.image.load("images/eye_shark.PNG").convert_alpha()
-eye_shark_png = pygame.transform.smoothscale(eye_shark_png_raw, (160, 160))
-
-imp_shark_png_raw = pygame.image.load("images/imp_shark.PNG").convert_alpha()
-imp_shark_png = pygame.transform.smoothscale(imp_shark_png_raw, (160, 160))
-
-leg_shark_png_raw = pygame.image.load("images/leg_shark.PNG").convert_alpha()
-leg_shark_png = pygame.transform.smoothscale(leg_shark_png_raw, (160, 160))
-
 sharks = []
 shark_images = {
-    "normal": normal_shark_png,
-    "fin": fin_shark_png,
-    "eye": eye_shark_png,
-    "imp": imp_shark_png,
-    "leg": leg_shark_png
+    "normal": ui.normal_shark_png,
+    "fin": ui.fin_shark_png,
+    "eye": ui.eye_shark_png,
+    "imp": ui.imp_shark_png,
+    "leg": ui.leg_shark_png,
+    "blahaj": ui.blahaj_shark_png
+}
+
+unlocked = {
+    "fin": True,
+    "eye": True,
+    "imp": True,
 }
 
 #Dragging the shark
@@ -36,16 +25,20 @@ drag_offset_x = 0
 drag_offset_y = 0
 
 #merging sharks
-shark_evolution = ["normal", "fin", "eye", "imp", "leg"]
+shark_evolution = ["normal", "fin", "eye", "imp", "leg", "blahaj"]
 
 #Shipping Box 
 shipping_boxes = []
 
+#Shipment Timer
+spawn_timer = 0
+
+
 def create_shipping_box(x, y):
-    rect = shipping_img.get_rect(topleft=(x, y))
+    rect = ui.shipping_img.get_rect(topleft=(x, y))
 
     shipping_boxes.append({
-        "image": shipping_img,
+        "image": ui.shipping_img,
         "rect": rect,
         "x": float(x),
         "y": float(y)
@@ -90,6 +83,15 @@ def click_shipping(mouse_pos):
 
             break
 
+def update_shipping_boxes(dt):
+    global spawn_timer
+    spawn_timer += dt
+    if spawn_timer >= ui.spawn_interval:
+        spawn_timer -= ui.spawn_interval
+        x = random.randint(0, ui.WIDTH - ui.shipping_img.get_width())
+        y = random.randint(0, ui.HEIGHT - ui.shipping_img.get_height())
+        create_shipping_box(x, y)
+
 def move_shark():
 
     for shark in sharks:
@@ -129,10 +131,8 @@ def drag_shark(mouse_pos):
         if shark["dragging"]:
             shark["x"] = mouse_pos[0] + shark["offset_x"]
             shark["y"] = mouse_pos[1] + shark["offset_y"]
-
             shark["x"] = max(0, min(shark["x"], ui.screen.get_width() - shark["image"].get_width()))
             shark["y"] = max(0, min(shark["y"], ui.screen.get_height() - shark["image"].get_height()))
-
             shark["rect"].topleft = (round(shark["x"]), round(shark["y"]))
 
             # Set next swimming destination
@@ -141,23 +141,22 @@ def drag_shark(mouse_pos):
 
 def stop_drag():
     for shark in sharks:
-        shark["dragging"] = False
+        if shark["dragging"]:
+            shark["dragging"] = False
 
+            check_collisions()
 
 def check_collisions():
     sharks_to_remove = [] #new list 
     new_sharks = []#evolved shark list to add
-
     for i, shark1 in enumerate(sharks):
         for shark2 in sharks[i + 1:]:
 
             if shark1["type"] == shark2["type"]:
                 if shark1["rect"].colliderect(shark2["rect"]):
-
                     current_index = shark_evolution.index(shark1["type"])
 
                     if current_index < len(shark_evolution) - 1:
-
                         next_shark_type = shark_evolution[current_index + 1]
                         new_x = (shark1["x"] + shark2["x"]) / 2
                         new_y = (shark1["y"] + shark2["y"]) / 2
@@ -178,20 +177,31 @@ def check_collisions():
                             "offset_x": 0,
                             "offset_y": 0
                         }
-
                         sharks_to_remove.extend([shark1, shark2])
                         new_sharks.append(new_shark)
-
+                        unlocked[new_shark["type"]] = True
+                        
                         break
-
     for shark in sharks_to_remove:
         if shark in sharks:
             sharks.remove(shark)
-
     sharks.extend(new_sharks)
 
-                    
 def draw_shipping():
-
     for box in shipping_boxes:
         ui.screen.blit(box["image"], box["rect"])
+
+def update_coins_per_sec():
+    coins_per_sec = 0
+    shark_values = {
+        "normal": 0.5,
+        "fin": 1.5,
+        "eye": 3.5,
+        "imp": 7.5,
+        "leg": 15.5,
+        "blahaj": 31.5
+    }
+
+    for shark in sharks:
+        coins_per_sec += shark_values[shark["type"]]
+    return coins_per_sec
