@@ -2,23 +2,11 @@
 
 **CISC-121 | Queen's University**
 
-## 🎬 Demo Video
+## Demo Video
 
 
 
-https://github.com/user-attachments/assets/a01d0a69-f977-48ca-b723-f7415ed091f5
-
-
-
-[Watch the Project Demonstration](YOUR_VIDEO_LINK)
-
-*Instructions: Replace the link above with your own 30–120 second demonstration video. Show your application in action and explain its main features. You can also upload your video directly by dragging and dropping it into the GitHub README editor.*
-
-## 🌐 Live Application (Optional)
-
-[Launch the Application](YOUR_APPLICATION_LINK)
-
-*Instructions: If you have deployed your application on Hugging Face Spaces or another hosting platform, provide the link here. Otherwise, remove this section. Deployment is not required.*
+[https://github.com/user-attachments/assets/a01d0a69-f977-48ca-b723-f7415ed091f5](https://youtu.be/pKSMB0YMRq8)
 
 ## Project Description
 
