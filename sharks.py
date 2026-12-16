@@ -3,6 +3,8 @@ import pygame
 import ui
 import random
 
+gems = 0
+
 sharks = []
 shark_images = {
     "normal": ui.normal_shark_png,
@@ -11,6 +13,15 @@ shark_images = {
     "imp": ui.imp_shark_png,
     "leg": ui.leg_shark_png,
     "blahaj": ui.blahaj_shark_png
+}
+
+hat_positions = {
+    "normal": (60, -20),
+    "fin": (80, -20),
+    "eye": (10, 20),
+    "imp": (10, -40),
+    "leg": (10, 0),
+    "blahaj": (40, -35)
 }
 
 unlocked = {
@@ -118,6 +129,10 @@ def move_shark():
 def draw_shark():
     for shark in sharks:
         ui.screen.blit(shark["image"], shark["rect"])
+        if ui.hat_on:
+            hat_x, hat_y = hat_positions[shark["type"]]
+            hat_rect = ui.customize_btn_png.get_rect(topleft=(shark["rect"].x + hat_x,shark["rect"].y + hat_y))
+            ui.screen.blit(ui.customize_btn_png, hat_rect)
 
 def start_drag(mouse_pos):
     for shark in reversed(sharks):
@@ -180,7 +195,11 @@ def check_collisions():
                         }
                         sharks_to_remove.extend([shark1, shark2])
                         new_sharks.append(new_shark)
-                        unlocked[new_shark["type"]] = True
+
+                        if not unlocked[new_shark["type"]]:
+                            global gems
+                            unlocked[new_shark["type"]] = True
+                            gems += 1
                         
                         break
     for shark in sharks_to_remove:
