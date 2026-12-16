@@ -3,10 +3,7 @@
 **CISC-121 | Queen's University**
 
 ## Demo Video
-
-
-
-[https://github.com/user-attachments/assets/a01d0a69-f977-48ca-b723-f7415ed091f5](https://youtu.be/pKSMB0YMRq8)
+(https://img.youtube.com/vi/[YOUTUBE_VIDEO_ID](https://youtu.be/ep5CCeOcFlE)/0.jpg)](https://www.youtube.com/watch?v=[YOUTUBE_VIDEO_ID](https://youtu.be/ep5CCeOcFlE))
 
 ## Project Description
 
